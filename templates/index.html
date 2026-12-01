@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/filters.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/selectorPoke.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/selectorMov.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/selectorHab.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/buscador.js') }}" defer></script>
+    <title>POKEMON!!!</title>
+</head>
+
+<body>
+    <h2 class="titulo-pagina">Calculadora para crianza Pokemon</h2>
+    <form>
+        <div>
+            <label for="pokemon">Seleccionar Pokémon</label>
+            <input type="text" id="pokemon" name="pokemon" autocomplete="off" placeholder="Escribe para buscar...">
+            <ul id="lista-pokemon" class="lista-pokemon">
+                {% for pokemon in pokemones %}
+                <li data-nombre="{{ pokemon.nombre }}" data-id="{{ pokemon.id }}">
+                    <img loading="lazy" alt=""
+                        src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{{ pokemon.id }}.png">
+                    <span>{{ pokemon.nombre }}</span>
+                </li>
+                {% endfor %}
+                <li class="sin-resultados" hidden>Sin resultados</li>
+            </ul>
+        </div>
+
+        <div>
+            <label>
+            <input type="checkbox" id="casilla-habilidad">Filtrar por Habilidad</label>
+            <fieldset id="grupo-habilidad" disabled>
+                <label for="campo-habilidad">Seleccionar Habilidad:</label>
+                <input type="text" id="campo-habilidad" name="habilidad" autocomplete="off">
+                <ul id="lista-habilidades" class="lista-movimientos"></ul>
+            </fieldset>
+        </div>
+
+        <div>
+            <label>
+            <input type="checkbox" id="casilla-movimiento">Filtrar por Movimiento</label>
+
+            <fieldset id="caja-movimientos" disabled>
+                <label for="campo-movimiento">Seleccionar movimientos (máximo 4)</label>
+                <div id="fichas-movimientos" class="fichas"></div>
+                <input type="text" id="campo-movimiento" autocomplete="off">
+                <ul id="lista-movimientos" class="lista-movimientos"></ul>
+            </fieldset>
+        </div>
+
+        <button type="button" id="boton-buscar">Buscar parejas</button>
+    </form>
+
+    <section class="resultados">
+        <h3>Parejas de padres</h3>
+        <div id="avisos" class="avisos"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Dupla</th>
+                    <th scope="col">Progenitor 1</th>
+                    <th scope="col">Progenitor 2</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+        </table>
+
+        <details id="compatibles" hidden>
+            <summary></summary>
+            <p id="lista-compatibles"></p>
+        </details>
+    </section>
+
+</body>
+</html>

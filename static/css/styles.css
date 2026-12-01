@@ -1,0 +1,599 @@
+/* ==========================================================
+   styles.css  ·  Calculadora IV Pokémon
+   Estilo inspirado en el menú de Pokémon Blanco/Negro.
+   Sin imágenes: la cuadrícula del fondo es solo CSS.
+   ========================================================== */
+
+:root {
+  /* Colores */
+  --fondo:          #eef1f3;
+  --cuadricula:     #dde2e6;
+  --panel:          #1c1c20;
+  --panel-borde:    #3a3a42;
+  --texto-claro:    #ffffff;
+  --texto-suave:    #aab0b8;
+  --acento:         #19a7c9;   /* celeste del botón seleccionado */
+  --acento-borde:   #5fd3ee;
+  --acento-oscuro:  #0d7d97;
+  --verde:          #2fae6a;   /* botón Calcular */
+  --rojo:           #e0382f;   /* errores */
+
+  /* Medidas */
+  --corte: 16px;               /* tamaño de la esquina cortada */
+  --espacio: 14px;
+
+  /* Cuando tengas sprites, cámbialos aquí. Ejemplo:
+     --img-fondo: url("../img/fondo.png");  */
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 0 16px 48px;
+  font-family: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+
+  /* Cuadrícula tipo papel milimetrado, hecha con gradientes */
+  background-color: var(--fondo);
+  background-image:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px);
+  background-size: 16px 16px;
+  /* background-image: var(--img-fondo);   <- para usar tu sprite */
+}
+
+/* Barra superior: ocupa todo el ancho, oscura, con borde inferior azul-grisáceo
+   como el borde de la pantalla del menú. El título va en blanco. */
+body h1,
+body h2,
+body .titulo-pagina {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  margin: 0 -16px 32px;            /* -16px compensa el padding del body: llega a los bordes */
+  padding: 30px 20px 28px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 0 #000;
+  background: #121212 !important;
+  border: none;
+  clip-path: none;
+  /* Franjas del borde inferior (de arriba hacia abajo) */
+  box-shadow:
+    0 2px 0 #3a4054,
+    0 4px 0 #8a94ae,
+    0 5px 0 #1f222c,
+    0 7px 0 #7f89a4,
+    0 11px 0 #cdcad3;
+}
+
+/* ---------- Formulario ---------- */
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Cada bloque (div) y cada fieldset se ve como un botón del menú */
+form > div,
+fieldset {
+  position: relative;
+  margin: 0;
+  padding: 16px 20px 18px;
+  background: var(--panel);
+  border: none;
+  /* Esquina superior izquierda cortada en diagonal */
+  clip-path: polygon(
+    0 var(--corte),
+    var(--corte) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  /* Borde inferior/derecho simulado */
+  box-shadow: inset -3px -3px 0 var(--panel-borde);
+}
+
+/* Fieldset anidado: queda un poco más oscuro, como un subpanel */
+fieldset {
+  margin-top: 10px;
+  background: #121216;
+}
+
+/* El bloque se ilumina al interactuar con algo dentro */
+form > div:focus-within {
+  background: linear-gradient(135deg, var(--acento) 0%, var(--acento-oscuro) 100%);
+  box-shadow: inset 0 0 0 3px var(--acento-borde);
+}
+
+/* ---------- Etiquetas ---------- */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* Etiqueta del checkbox (la que contiene el input) */
+label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  color: var(--texto-claro);
+  cursor: pointer;
+}
+
+form > div:focus-within label {
+  color: var(--texto-claro);
+}
+
+/* ---------- Campos de texto (incluye los de datalist) ---------- */
+input[type="text"],
+input[list] {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  font: inherit;
+  letter-spacing: 0.03em;
+  text-transform: none;           /* lo que escribes se ve normal */
+  color: var(--texto-claro);
+  background: #0c0c0f;
+  border: 2px solid var(--panel-borde);
+  border-radius: 0;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[list]:focus {
+  border-color: var(--acento-borde);
+  background: #000;
+}
+
+input::placeholder {
+  color: #6b7280;
+}
+
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Checkbox personalizado ---------- */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background: #0c0c0f;
+  border: 2px solid var(--panel-borde);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+
+/* La "marca" se dibuja con un cuadrado, sin imagen */
+input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--acento-borde);
+  transform: scale(0);
+  transition: transform 0.1s ease-in-out;
+}
+
+input[type="checkbox"]:checked {
+  border-color: var(--acento-borde);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--acento-borde);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+button {
+  padding: 12px 32px;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+  background: var(--panel);
+  border: none;
+  clip-path: polygon(
+    0 var(--corte),
+    var(--corte) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  box-shadow: inset -3px -3px 0 var(--panel-borde);
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--acento);
+  box-shadow: inset 0 0 0 3px var(--acento-borde);
+  outline: none;
+}
+
+button[type="button"] {            /* Calcular */
+  background: var(--verde);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25);
+}
+
+button[type="button"]:hover,
+button[type="button"]:focus-visible {
+  background: #3fc97e;
+  box-shadow: inset 0 0 0 3px #b8f0d1;
+}
+
+/* Los dos botones lado a lado, centrados */
+form > button {
+  justify-self: center;
+}
+
+/* ---------- Mensajes de error (mismo patrón que tu tarea anterior) ---------- */
+.error {
+  display: none;
+  margin-top: -4px;
+  font-size: 0.85rem;
+  color: var(--rojo);
+}
+
+.error.visible {
+  display: block;
+}
+
+/* ---------- Dos columnas en pantallas anchas ---------- */
+@media (min-width: 720px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;          /* cada panel mide lo que necesita, sin estirarse */
+  }
+
+  /* Columna izquierda: Pokémon arriba, Habilidad debajo */
+  form > :is(div, fieldset):not(:has(#caja-movimientos)):not(:has(#grupo-habilidad)) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  form > :has(#grupo-habilidad) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* Columna derecha: Movimientos, ocupando las dos filas */
+  form > :has(#caja-movimientos) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  /* Fila 3: botones lado a lado, centrados bajo las dos columnas */
+  form > button[type="reset"] {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+  }
+
+  form > button[type="button"] {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  /* Por si quedan etiquetas o inputs sueltos directamente en el form */
+  form > label,
+  form > input {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Tabla de resultados (Madre / Padre) ---------- */
+.resultados {
+  max-width: 900px;
+  margin: 32px auto 0;
+}
+
+.resultados h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: #2a2c31;
+}
+
+table {
+  width: 100%;
+  table-layout: fixed;             /* las dos columnas miden lo mismo */
+  border-collapse: separate;
+  border-spacing: 0 6px;           /* separación entre filas */
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--texto-claro);
+  background: var(--panel);
+}
+
+th {
+  background: var(--acento-oscuro);
+  letter-spacing: 0.08em;
+}
+
+/* Esquina cortada en el borde izquierdo de cada fila */
+th:first-child,
+td:first-child {
+  clip-path: polygon(
+    0 var(--corte),
+    var(--corte) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+td[colspan] {                      /* fila "No hay datos." */
+  color: var(--texto-suave);
+}
+
+/* Tabla de 3 columnas: Dupla | Progenitor 1 | Progenitor 2 */
+thead th:first-child {
+  width: 16%;                      /* "Dupla" más angosta */
+}
+
+td {
+  text-align: left;
+  vertical-align: top;
+}
+
+td[colspan] {
+  text-align: center;
+}
+
+tbody th {                         /* "Opción 1", "Opción 2" */
+  text-align: left;
+  vertical-align: top;
+  color: var(--acento-borde);
+  background: var(--panel);
+}
+
+td + td {                          /* línea entre los dos progenitores */
+  border-left: 2px solid var(--fondo);
+}
+
+/* Datos de cada progenitor (Pokémon, Género, Habilidad...) */
+.datos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datos li {
+  padding: 3px 0;
+  text-transform: none;            /* los nombres se leen normales */
+  letter-spacing: 0.02em;
+}
+
+.datos strong {
+  color: var(--acento-borde);
+}
+
+.datos em {
+  color: var(--texto-suave);
+}
+
+/* ---------- Utilidad para mostrar/ocultar (la usa filters.js) ---------- */
+/* Debe quedar al final y con !important para ganar a cualquier display de arriba */
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Lista desplegable de Pokémon ---------- */
+.lista-pokemon {
+  display: none;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  max-height: 224px;             /* ~4 filas visibles; el resto con scroll */
+  overflow-y: auto;
+  background: #0c0c0f;
+  border: 2px solid var(--panel-borde);
+  scrollbar-color: var(--acento) #0c0c0f;
+  scrollbar-width: thin;
+}
+.lista-pokemon.abierta { display: block; }
+.lista-pokemon li[hidden] { display: none; }
+
+.lista-pokemon li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 12px;
+  color: var(--texto-claro);
+  border-bottom: 1px solid var(--panel-borde);
+  cursor: pointer;
+}
+.lista-pokemon li:hover {
+  background: var(--acento-oscuro);
+}
+.lista-pokemon img {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.lista-pokemon .sin-resultados {
+  color: var(--texto-suave);
+  cursor: default;
+}
+.lista-pokemon .sin-resultados:hover { background: none; }
+
+/* ---------- Movimientos: lista y fichas ---------- */
+.lista-movimientos {
+  display: none;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  max-height: 176px;
+  overflow-y: auto;
+  background: #0c0c0f;
+  border: 2px solid var(--panel-borde);
+  scrollbar-color: var(--acento) #0c0c0f;
+  scrollbar-width: thin;
+}
+.lista-movimientos.abierta { display: block; }
+.lista-movimientos li {
+  padding: 10px 12px;
+  color: var(--texto-claro);
+  border-bottom: 1px solid var(--panel-borde);
+  cursor: pointer;
+}
+.lista-movimientos li:hover { background: var(--acento-oscuro); }
+.lista-movimientos .sin-resultados { color: var(--texto-suave); cursor: default; }
+.lista-movimientos .sin-resultados:hover { background: none; }
+
+.fichas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.fichas:empty { display: none; }
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  color: var(--texto-claro);
+  background: var(--acento-oscuro);
+  border: 2px solid var(--acento-borde);
+}
+.ficha-quitar { cursor: pointer; font-weight: bold; }
+.ficha-quitar:hover { color: var(--rojo); }
+
+/* ---------- Buscador de parejas, avisos y compatibles ---------- */
+#boton-buscar {
+  margin-top: 12px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+/* Panel de notificaciones con esquina cortada (mismo estilo que el formulario) */
+#avisos,
+.avisos {
+  max-width: 900px;
+  margin: 12px auto 16px;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  color: var(--texto-claro);
+  background: var(--panel);
+  clip-path: polygon(
+    0 var(--corte),
+    var(--corte) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  box-shadow:
+    inset 4px 0 0 var(--acento-borde),
+    inset -3px -3px 0 var(--panel-borde);
+}
+
+/* Se oculta automáticamente antes de buscar */
+#avisos:empty,
+.avisos:empty {
+  display: none;
+}
+
+#avisos p,
+.avisos p {
+  margin: 4px 0;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* Primer aviso (juego/región de crianza) resaltado en celeste */
+#avisos p:first-child:not(.error),
+.avisos p:first-child:not(.error) {
+  color: var(--acento-borde);
+  font-weight: 700;
+}
+
+/* Cuando hay error, la franja lateral cambia a rojo y anula .error { display: none; } */
+#avisos:has(.error),
+.avisos:has(.error) {
+  box-shadow:
+    inset 4px 0 0 var(--rojo),
+    inset -3px -3px 0 var(--panel-borde);
+}
+
+#avisos p.error,
+.avisos p.error {
+  display: block;
+  margin: 4px 0;
+  font-size: 0.95rem;
+  color: #ff6b63;
+  font-weight: 700;
+}
+
+/* Notas dentro de cada opción de la tabla */
+.nota {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--panel-borde);
+  font-size: 0.85em;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--texto-suave);
+}
+
+/* Desplegable de Pokémon compatibles (también en panel oscuro para que se lea) */
+#compatibles {
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 14px 20px;
+  color: var(--texto-claro);
+  background: var(--panel);
+  clip-path: polygon(
+    0 var(--corte),
+    var(--corte) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  box-shadow: inset -3px -3px 0 var(--panel-borde);
+}
+
+#compatibles summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--acento-borde);
+}
+
+#lista-compatibles {
+  margin: 10px 0 0;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
